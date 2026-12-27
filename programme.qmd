@@ -1,6 +1,6 @@
 ---
 title: "Programme prévisionnel"
-subtitle: "Langage, sens et apprentissages - 2 avril 2027"
+subtitle: "Langage, sens et apprentissages - Vendredi 2 avril 2027"
 format:
   html:
     toc: true
@@ -12,22 +12,20 @@ Le programme définitif et la liste des intervenants seront publiés progressive
 
 ## 9h30 Accueil et ouverture  - Salle A3-317
 
-- Accueil des participants
-- Présentation de la journée et de ses objectifs
-- Mise en perspective des problématiques communes entre recherche, clinique et médiations
+- Accueil des participants : Professeurs Imad Saleh et Samuel Szoniecky
+- Présentation de la journée et de ses objectifs : Jean-Jacques SEROUL
 
-## 10h Session 1 - Langage, développement et apprentissages
+## 10h Session 1 - Langage, motivation et apprentissages
 
-Cette session sera consacrée aux relations entre développement du langage, apprentissages et troubles du neurodéveloppement. Les interventions permettront de confronter modèles scientifiques, observations cliniques et besoins rencontrés chez l'enfant.
-
-#### Jean-Jacques SEROUL, Directeur d'école publique, M.phil, Phd Candidate
+#### Jean-Jacques SEROUL, Enseignant et directeur d'école publique, M.phil, Phd Candidate 71e section
 « Du son au toucher : concevoir une médiation audiovisuelle et vibrotactile du langage oral »
+
+#### Laurence XXXXXXXXXXX, Phd Candidate en 
+« Flexibilité motivationnelle et apprentissages : les apports de la théorie du renversement »
 
 ## 11h Pause Café
 
 ## 11h30 Session 2 - Rythme, perception et multisensorialité
-
-Cette session abordera les mécanismes temporels du traitement de la parole, la perception auditive, visuelle et tactile, ainsi que leurs relations avec l'attention et la mémoire.
 
 #### Aurélie Fabre, Neuropsychologue, PhD & Pr Boddaert Nathalie, MD, PhD, HDR
 « Sens, mémoire et apprentissages : entre vulnérabilités et compensations dans les syndromes génétiques du neurodéveloppement »
@@ -36,14 +34,10 @@ Cette session abordera les mécanismes temporels du traitement de la parole, la 
 
 ## 14h Session 3 - Du toucher au dispositif
 
-Cette session sera consacrée aux dispositifs haptiques et vibrotactiles, à leur conception et aux mécanismes perceptifs qu'ils mobilisent. Une attention particulière sera portée au passage entre stimulation physique, perception de l'utilisateur et expérience multisensorielle.
-
 #### Lendy MULOT, PhD MCF, assistant professor at the Grenoble-Alpes University (UGA) and a member of the Computer Science Laboratory of Grenoble (LIG), in the Engineering Human-Computer Interaction (IIHM) group.
 " Haptics, Perception, Virtual Reality and Human-Computer Interactions"
 
 ## 14h45 Session 4 - De l'innovation à la preuve
-
-Cette session interrogera les conditions nécessaires à l'évaluation de nouvelles approches et de nouveaux dispositifs : choix des indicateurs, comparaisons pertinentes, tolérance, acceptabilité, portée des résultats et enjeux éthiques.
 
 ## 15h30 Clôture des changes autour d'une question commune :
 
