@@ -3,7 +3,7 @@ title: "Langage, sens et apprentissages"
 subtitle: "Regards croisés entre recherche, clinique et médiations multisensorielles"
 date: 2027-04-02
 author:
-  - name: Organisateur : Jean-Jacques SEROUL
+  - name: "Organisateur : Jean-Jacques SEROUL"
     affiliation: Université Paris 8 - Laboratoire Paragraphe
 lang: fr
 lightbox: true
