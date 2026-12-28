@@ -1,58 +1,93 @@
-name: Build Quarto site
+name: Build and publish Quarto site
 
 on:
   push:
-    branches: ["main"]
-    paths:
-      - "**.qmd"
-      - "_quarto.yml"
-      - "styles.css"
-      - ".github/workflows/publish.yml"
+    branches: [main]
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: quarto-build-main
-  cancel-in-progress: true
+  group: quarto-pages
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+    outputs:
+      mode: ${{ steps.pages-mode.outputs.mode }}
     steps:
-      - name: Checkout latest main
+      - name: Checkout the triggering commit
         uses: actions/checkout@v4
-        with:
-          ref: main
-          fetch-depth: 0
+
+      - name: Detect current Pages publication mode
+        id: pages-mode
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mode=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)
+          case "$mode" in
+            workflow|legacy) echo "mode=$mode" >> "$GITHUB_OUTPUT" ;;
+            *) echo "Unexpected Pages publication mode: $mode"; exit 1 ;;
+          esac
+
+      - name: Configure GitHub Pages
+        if: steps.pages-mode.outputs.mode == 'workflow'
+        uses: actions/configure-pages@v5
 
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@v2
         with:
           version: "1.10.19"
 
-      - name: Sync with latest main
+      - name: Render and verify the site
+        run: |
+          rm -rf docs
+          quarto render
+          test -s docs/index.html
+          test -s docs/joAvril2027.html
+          test -s docs/programme.html
+          touch docs/.nojekyll
+
+      - name: Upload the generated site
+        if: steps.pages-mode.outputs.mode == 'workflow'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs
+
+      # Temporary compatibility until Settings > Pages > Source is GitHub Actions.
+      - name: Preserve branch-based publication during migration
+        if: steps.pages-mode.outputs.mode == 'legacy'
         run: |
           git fetch origin main
-          git reset --hard origin/main
-
-      - name: Render site
-        run: quarto render
-
-      - name: Mirror rendered site at repository root
-        run: |
+          if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+            echo "A newer commit is queued; skipping this obsolete build."
+            exit 0
+          fi
           cp -a docs/. .
-          touch .nojekyll
-
-      - name: Commit rendered site
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          if git diff --cached --quiet; then
-            echo "No generated changes to commit."
-          else
+          git add -A -- docs index.html joAvril2027.html programme.html .nojekyll site_libs styles.css search.json sitemap.xml robots.txt
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git commit -m "Build Quarto site"
             git push origin HEAD:main
           fi
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.mode == 'workflow'
+    permissions:
+      pages: write
+      id-token: write
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy the generated site
+        id: deployment
+        uses: actions/deploy-pages@v4
