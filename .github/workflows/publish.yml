@@ -16,27 +16,15 @@ jobs:
   build:
     runs-on: ubuntu-latest
     permissions:
-      contents: write
-      pages: write
-    outputs:
-      mode: ${{ steps.pages-mode.outputs.mode }}
+      contents: read
+      pages: read
     steps:
       - name: Checkout the triggering commit
         uses: actions/checkout@v4
-
-      - name: Detect current Pages publication mode
-        id: pages-mode
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          mode=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)
-          case "$mode" in
-            workflow|legacy) echo "mode=$mode" >> "$GITHUB_OUTPUT" ;;
-            *) echo "Unexpected Pages publication mode: $mode"; exit 1 ;;
-          esac
+        with:
+          persist-credentials: false
 
       - name: Configure GitHub Pages
-        if: steps.pages-mode.outputs.mode == 'workflow'
         uses: actions/configure-pages@v5
 
       - name: Set up Quarto
@@ -54,32 +42,12 @@ jobs:
           touch docs/.nojekyll
 
       - name: Upload the generated site
-        if: steps.pages-mode.outputs.mode == 'workflow'
         uses: actions/upload-pages-artifact@v4
         with:
           path: docs
 
-      # Temporary compatibility until Settings > Pages > Source is GitHub Actions.
-      - name: Preserve branch-based publication during migration
-        if: steps.pages-mode.outputs.mode == 'legacy'
-        run: |
-          git fetch origin main
-          if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
-            echo "A newer commit is queued; skipping this obsolete build."
-            exit 0
-          fi
-          cp -a docs/. .
-          git add -A -- docs index.html joAvril2027.html programme.html .nojekyll site_libs styles.css search.json sitemap.xml robots.txt
-          if ! git diff --cached --quiet; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "Build Quarto site"
-            git push origin HEAD:main
-          fi
-
   deploy:
     needs: build
-    if: needs.build.outputs.mode == 'workflow'
     permissions:
       pages: write
       id-token: write
