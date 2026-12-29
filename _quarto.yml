@@ -1,6 +1,8 @@
 project:
   type: website
   output-dir: docs
+  resources:
+    - googlee538922ad97889ad.html
   render:
     - index.qmd
     - joAvril2027.qmd
