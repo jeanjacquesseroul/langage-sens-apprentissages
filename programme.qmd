@@ -18,7 +18,7 @@ Informations, inscription et contact : jean-jacques.seroul@etud.univ-paris8.fr ;
 ## 10h Session 1 - Langage, motivation et apprentissages
 
 ##### - Jean-Jacques SEROUL, Directeur d'école élémentaire, Enseignant, Laboratoire Par@graphe, Université de Paris 8, Pilote du projet "OraDys 3TT"
-« Du son au retour haptique : concevoir un dispositif audiovisuel et tactile pour stimuler le langage oral, l'attention et la mémoire de travail des élèves dyslexiques au cycle 3 »
+« Du son au retour haptique : concevoir un dispositif audiovisuel et vibrotactile pour stimuler le langage oral, l'attention et la mémoire de travail des élèves dyslexiques au cycle 3 »
 
 
 ##### - Laurence VANDEVENTER, Directrice de mission, Phd Candidate, Laboratoire LPPC, Université de Paris 8
